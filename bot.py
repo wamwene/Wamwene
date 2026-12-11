@@ -306,7 +306,11 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "Payment integration will be added before accepting payments."
         )
 
-
+async def myid(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user_id = update.effective_user.id
+    await update.message.reply_text(
+        f"Your Telegram ID is: {user_id}"
+        )
 async def post_init(application):
     await application.bot.set_my_commands([
         BotCommand("start", "Open Diamond Ray"),
@@ -333,7 +337,7 @@ def main():
     )
 
     app.add_handler(CommandHandler("start", start))
-    app.add_handler(CommandHandler("movies", movies))
+  app.add_handler(CommandHandler("myid", myid))  app.add_handler(CommandHandler("movies", movies))
     app.add_handler(CommandHandler("search", search))
     app.add_handler(CommandHandler("wallet", wallet))
     app.add_handler(CommandHandler("cart", cart))
